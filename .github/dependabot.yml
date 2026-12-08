@@ -3,14 +3,28 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    groups:
+      actions:
+        patterns: ["*"]
   - package-ecosystem: nuget
     directory: /api
     schedule: { interval: monthly }
     open-pull-requests-limit: 3
+    groups:
+      dotnet:
+        patterns: ["Microsoft.*", "System.*"]
+      test-tools:
+        patterns: ["xunit*", "coverlet*", "Microsoft.NET.Test.Sdk", "FluentAssertions", "Moq", "NSubstitute"]
   - package-ecosystem: npm
     directory: /web
     schedule: { interval: monthly }
     open-pull-requests-limit: 3
     groups:
       angular:
-        patterns: ["@angular/*", "@angular-devkit/*"]
+        # Angular and TypeScript must move together (Angular pins a TypeScript range).
+        patterns: ["@angular/*", "@angular-devkit/*", "typescript", "zone.js", "rxjs"]
+      dev-tools:
+        patterns: ["prettier", "vitest", "jsdom", "@vitest/*"]
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
