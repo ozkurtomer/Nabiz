@@ -1,0 +1,28 @@
+name: 🐞 Bug report / Hata bildirimi
+description: Something doesn't work as expected / Bir şey beklendiği gibi çalışmıyor
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Ne oldu?
+      description: Steps to reproduce and what you expected / Adımlar ve beklediğin sonuç
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where? / Nerede?
+      options: [Web panel, Email / answer link, API, Docker setup, Other]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit / Sürüm veya commit
+      placeholder: v1.0.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots / Log veya ekran görüntüsü
+      render: text
